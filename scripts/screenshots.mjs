@@ -17,7 +17,12 @@ const MODELLE = [
   { slug: "standardmodell", ordner: "Standardmodell", wait: 3500 },
   { slug: "spektrum", ordner: "Spektrum", wait: 2500 },
   { slug: "zelle", ordner: "Zelle", wait: 3500 },
+  { slug: "codesonne", ordner: "Codesonne", wait: 2500 },
+  { slug: "periodensystem", ordner: "Periodensystem", wait: 3500 },
 ];
+
+const FILTER = new Set(process.argv.slice(2));
+const AUSWAHL = FILTER.size ? MODELLE.filter((m) => FILTER.has(m.slug)) : MODELLE;
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -188,7 +193,7 @@ try {
     errors.push(p.exceptionDetails?.text || "JS Exception");
   });
 
-  for (const m of MODELLE) {
+  for (const m of AUSWAHL) {
     errors.length = 0;
     const url = `http://127.0.0.1:${port}/${m.ordner}/`;
     const loadPromise = cdp.waitFor("Page.loadEventFired", 20000);
