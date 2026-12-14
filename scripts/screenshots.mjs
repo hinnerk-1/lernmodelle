@@ -3,22 +3,28 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const ROOT = "/Users/hinnerk_macmini/Projekte";
-const OUT_DIR = path.join(ROOT, "Lernmodelle", "bilder");
+const REPO_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = path.resolve(REPO_DIR, "..");
+const OUT_DIR = path.join(REPO_DIR, "bilder");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
+const ROOT_ENTRIES = fs.readdirSync(ROOT);
+const resolveOrdner = (name) =>
+  ROOT_ENTRIES.find((e) => e.toLowerCase() === name.toLowerCase()) || name;
+
 const MODELLE = [
-  { slug: "formelwerkstatt", ordner: "Formelwerkstatt", wait: 2200 },
-  { slug: "mathewerkstatt", ordner: "Mathewerkstatt", wait: 2200 },
-  { slug: "analysiswerkstatt", ordner: "Analysiswerkstatt", wait: 2200 },
-  { slug: "funktionswerkstatt", ordner: "Funktionswerkstatt", wait: 2200 },
-  { slug: "menschenbilder", ordner: "Menschenbilder", wait: 3500 },
-  { slug: "standardmodell", ordner: "Standardmodell", wait: 3500 },
-  { slug: "spektrum", ordner: "Spektrum", wait: 2500 },
-  { slug: "zelle", ordner: "Zelle", wait: 3500 },
-  { slug: "codesonne", ordner: "Codesonne", wait: 2500 },
-  { slug: "periodensystem", ordner: "Periodensystem", wait: 3500 },
+  { slug: "formelwerkstatt", ordner: resolveOrdner("formelwerkstatt"), wait: 2200 },
+  { slug: "mathewerkstatt", ordner: resolveOrdner("mathewerkstatt"), wait: 2200 },
+  { slug: "analysiswerkstatt", ordner: resolveOrdner("analysiswerkstatt"), wait: 2200 },
+  { slug: "funktionswerkstatt", ordner: resolveOrdner("funktionswerkstatt"), wait: 2200 },
+  { slug: "menschenbilder", ordner: resolveOrdner("menschenbilder"), wait: 3500 },
+  { slug: "standardmodell", ordner: resolveOrdner("standardmodell"), wait: 3500 },
+  { slug: "spektrum", ordner: resolveOrdner("spektrum"), wait: 2500 },
+  { slug: "zelle", ordner: resolveOrdner("zelle"), wait: 3500 },
+  { slug: "codesonne", ordner: resolveOrdner("codesonne"), wait: 2500 },
+  { slug: "periodensystem", ordner: resolveOrdner("periodensystem"), wait: 3500 },
 ];
 
 const FILTER = new Set(process.argv.slice(2));
