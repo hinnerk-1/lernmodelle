@@ -25,6 +25,8 @@ const MODELLE = [
   { slug: "zelle", ordner: resolveOrdner("zelle"), wait: 3500 },
   { slug: "codesonne", ordner: resolveOrdner("codesonne"), wait: 2500 },
   { slug: "periodensystem", ordner: resolveOrdner("periodensystem"), wait: 3500 },
+  { slug: "tellurium", ordner: resolveOrdner("tellurium"), wait: 3200 },
+  { slug: "sonnenbahn-igs", ordner: resolveOrdner("tellurium"), pfad: "igs-delmenhorst.html", wait: 3500 },
 ];
 
 const FILTER = new Set(process.argv.slice(2));
@@ -201,7 +203,7 @@ try {
 
   for (const m of AUSWAHL) {
     errors.length = 0;
-    const url = `http://127.0.0.1:${port}/${m.ordner}/`;
+    const url = `http://127.0.0.1:${port}/${m.ordner}/${m.pfad || ""}`;
     const loadPromise = cdp.waitFor("Page.loadEventFired", 20000);
     await cdp.send("Page.navigate", { url });
     await loadPromise;
