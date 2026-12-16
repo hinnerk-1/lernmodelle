@@ -15,18 +15,16 @@ const resolveOrdner = (name) =>
   ROOT_ENTRIES.find((e) => e.toLowerCase() === name.toLowerCase()) || name;
 
 const MODELLE = [
-  { slug: "formelwerkstatt", ordner: resolveOrdner("formelwerkstatt"), wait: 2200 },
-  { slug: "mathewerkstatt", ordner: resolveOrdner("mathewerkstatt"), wait: 2200 },
-  { slug: "analysiswerkstatt", ordner: resolveOrdner("analysiswerkstatt"), wait: 2200 },
-  { slug: "funktionswerkstatt", ordner: resolveOrdner("funktionswerkstatt"), wait: 2200 },
-  { slug: "menschenbilder", ordner: resolveOrdner("menschenbilder"), wait: 3500 },
-  { slug: "standardmodell", ordner: resolveOrdner("standardmodell"), wait: 3500 },
-  { slug: "spektrum", ordner: resolveOrdner("spektrum"), wait: 2500 },
   { slug: "zelle", ordner: resolveOrdner("zelle"), wait: 3500 },
   { slug: "codesonne", ordner: resolveOrdner("codesonne"), wait: 2500 },
   { slug: "periodensystem", ordner: resolveOrdner("periodensystem"), wait: 3500 },
+  { slug: "formelwerkstatt", ordner: resolveOrdner("formelwerkstatt"), wait: 2200 },
   { slug: "tellurium", ordner: resolveOrdner("tellurium"), wait: 3200 },
   { slug: "sonnenbahn-igs", ordner: resolveOrdner("tellurium"), pfad: "igs-delmenhorst.html", wait: 3500 },
+  { slug: "menschenbilder", ordner: resolveOrdner("menschenbilder"), wait: 3500 },
+  { slug: "mathewerkstatt", ordner: resolveOrdner("mathewerkstatt"), wait: 2200 },
+  { slug: "analysiswerkstatt", ordner: resolveOrdner("analysiswerkstatt"), wait: 2200 },
+  { slug: "funktionswerkstatt", ordner: resolveOrdner("funktionswerkstatt"), wait: 2200 },
 ];
 
 const FILTER = new Set(process.argv.slice(2));
