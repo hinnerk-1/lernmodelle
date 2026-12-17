@@ -22,6 +22,7 @@ const MODELLE = [
   { slug: "formelwerkstatt", ordner: resolveOrdner("formelwerkstatt"), wait: 2200 },
   { slug: "tellurium", ordner: resolveOrdner("tellurium"), wait: 3200 },
   { slug: "sonnenbahn-igs", ordner: resolveOrdner("tellurium"), pfad: "igs-delmenhorst.html", wait: 3500 },
+  { slug: "stromkreis-3d", ordner: resolveOrdner("stromkreis-3d"), wait: 2600 },
   { slug: "mathewerkstatt", ordner: resolveOrdner("mathewerkstatt"), wait: 2200 },
   { slug: "analysiswerkstatt", ordner: resolveOrdner("analysiswerkstatt"), wait: 2200 },
   { slug: "funktionswerkstatt", ordner: resolveOrdner("funktionswerkstatt"), wait: 2200 },
