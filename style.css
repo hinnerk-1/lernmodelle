@@ -28,7 +28,7 @@ body {
 }
 
 .kopf {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .kopf h1 {
@@ -37,6 +37,21 @@ body {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
+}
+
+.fach + .fach {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rand);
+}
+
+.fach-titel {
+  margin: 0 0 16px;
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--tinte);
 }
 
 .gitter {
@@ -86,7 +101,16 @@ body {
   }
 
   .kopf {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+  }
+
+  .fach + .fach {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+
+  .fach-titel {
+    margin-bottom: 12px;
   }
 
   .gitter {

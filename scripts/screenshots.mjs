@@ -17,6 +17,7 @@ const resolveOrdner = (name) =>
 const MODELLE = [
   { slug: "zelle", ordner: resolveOrdner("zelle"), wait: 3500 },
   { slug: "codesonne", ordner: resolveOrdner("codesonne"), wait: 2500 },
+  { slug: "modellauge-3d", ordner: resolveOrdner("modellauge-3d"), wait: 2600 },
   { slug: "periodensystem", ordner: resolveOrdner("periodensystem"), wait: 3500 },
   { slug: "formelwerkstatt", ordner: resolveOrdner("formelwerkstatt"), wait: 2200 },
   { slug: "tellurium", ordner: resolveOrdner("tellurium"), wait: 3200 },
