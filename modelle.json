@@ -26,6 +26,14 @@
       "prototyp": true
     },
     {
+      "slug": "dna-epigenetik-3d",
+      "titel": "DNA & Epigenetik",
+      "fach": "Biologie",
+      "quelle": { "repo": "dna-epigenetik-3d" },
+      "vorschau": "bilder/dna-epigenetik-3d.png",
+      "prototyp": true
+    },
+    {
       "slug": "periodensystem",
       "titel": "Das Periodensystem in 3D",
       "fach": "Chemie",
@@ -38,6 +46,14 @@
       "fach": "Chemie",
       "quelle": { "repo": "formelwerkstatt" },
       "vorschau": "bilder/formelwerkstatt.png"
+    },
+    {
+      "slug": "teilchenmodell-3d",
+      "titel": "Das Teilchenmodell",
+      "fach": "Chemie",
+      "quelle": { "repo": "teilchenmodell-3d" },
+      "vorschau": "bilder/teilchenmodell-3d.png",
+      "prototyp": true
     },
     {
       "slug": "stromkreis-3d",
