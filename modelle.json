@@ -1,0 +1,66 @@
+{
+  "_hinweis": "Quelle der Übersichtsseite. Neues Modell: Eintrag unter \"modelle\" ergänzen, dann `scripts/deploy.sh <slug>` (siehe scripts/add-model.md). Reihenfolge = Reihenfolge auf der Seite.",
+  "faecher": ["Biologie", "Chemie", "Physik"],
+  "modelle": [
+    {
+      "slug": "zelle",
+      "titel": "Die Zelle",
+      "fach": "Biologie",
+      "quelle": { "repo": "zelle" },
+      "vorschau": "bilder/zelle.png",
+      "bareImports": { "three": "three-0.160.0" }
+    },
+    {
+      "slug": "codesonne",
+      "titel": "Die Codesonne – Genetischer Code",
+      "fach": "Biologie",
+      "quelle": { "repo": "codesonne" },
+      "vorschau": "bilder/codesonne.png"
+    },
+    {
+      "slug": "modellauge-3d",
+      "titel": "Modellauge 3D – Sek I und II",
+      "fach": "Biologie",
+      "quelle": { "repo": "modellauge-3d" },
+      "vorschau": "bilder/modellauge-3d.png",
+      "prototyp": true
+    },
+    {
+      "slug": "periodensystem",
+      "titel": "Das Periodensystem in 3D",
+      "fach": "Chemie",
+      "quelle": { "repo": "periodensystem" },
+      "vorschau": "bilder/periodensystem.png"
+    },
+    {
+      "slug": "formelwerkstatt",
+      "titel": "Die Formelwerkstatt – Chemische Formeln zum Anfassen",
+      "fach": "Chemie",
+      "quelle": { "repo": "formelwerkstatt" },
+      "vorschau": "bilder/formelwerkstatt.png"
+    },
+    {
+      "slug": "stromkreis-3d",
+      "titel": "Stromkreis 3D – Reihe, Parallel und Elektronenfluss",
+      "fach": "Physik",
+      "quelle": { "repo": "stromkreis-3d" },
+      "vorschau": "bilder/stromkreis-3d.png",
+      "prototyp": true,
+      "bannerEinfuegen": "Testphase – Überprüfung offen"
+    },
+    {
+      "slug": "tellurium",
+      "titel": "3D-Tellurium – Sonne, Erde und Mond",
+      "fach": "Physik",
+      "quelle": { "repo": "Tellurium", "einstieg": "index.html" },
+      "vorschau": "bilder/tellurium.png"
+    },
+    {
+      "slug": "sonnenbahn-igs",
+      "titel": "Sonnenbahn und Schatten – IGS Delmenhorst",
+      "fach": "Physik",
+      "quelle": { "repo": "Tellurium", "einstieg": "igs-delmenhorst.html" },
+      "vorschau": "bilder/sonnenbahn-igs.png"
+    }
+  ]
+}

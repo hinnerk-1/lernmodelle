@@ -1,0 +1,21 @@
+{
+  "name": "lernmodelle",
+  "private": true,
+  "type": "module",
+  "description": "Lernmodelle: Build und Auslieferung für lernmodelle.igs-del-fit.de",
+  "scripts": {
+    "fonts": "node scripts/fonts.mjs",
+    "build": "node scripts/build.mjs",
+    "pruefen": "node scripts/pruefen.mjs",
+    "serve": "node scripts/serve-local.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "three160": "npm:three@^0.160.0"
+  }
+}
