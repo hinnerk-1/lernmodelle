@@ -37,6 +37,9 @@ export async function baueUebersicht({ manifest, fehler, schriftCss, komprimiere
   const schriftName = schreibe("v", "schriften", ".css", Buffer.from(schrift || ""));
 
   const wm = JSON.parse(fs.readFileSync(path.join(vorlage, "manifest.webmanifest"), "utf8"));
+  // Das gebaute Manifest liegt unter v/, die Startseite eine Ebene darüber.
+  wm.start_url = "../";
+  wm.scope = "../";
   for (const i of wm.icons) i.src = path.basename(icons[i.src]);
   const wmName = schreibe("v", "manifest", ".webmanifest", Buffer.from(JSON.stringify(wm)));
 
