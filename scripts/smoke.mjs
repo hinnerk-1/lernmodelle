@@ -35,6 +35,13 @@ for (const p of unten) {
   await r.arrayBuffer();
 }
 
+// 2b) Browser-Symbolabfragen laufen ohne Anmeldung, liefern aber nichts (404)
+for (const p of ["/favicon.ico", "/apple-touch-icon.png"]) {
+  const r = await hole(p, { login: false });
+  const t = await r.text();
+  ok(r.status === 404 && t.length < 64, `Symbolabfrage ohne Login liefert nichts: ${p} (${r.status})`);
+}
+
 // 3) mit Anmeldung: Übersicht und Modelle
 const gesehen = new Set();
 async function seite(pfad, name) {

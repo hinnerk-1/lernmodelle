@@ -1,0 +1,60 @@
+# Lernmodelle (18.12.2026): Modell-Sammlung für die Fachbereiche auf eigener Adresse.
+# Nur feste Dateien aus /srv/lernmodelle/current (Symlink auf das jeweils letzte Release,
+# gebaut und hochgeladen mit scripts/deploy.sh aus dem Repo "lernmodelle"). Kein Backend.
+# Der GANZE Host liegt hinter Basic Auth mit einem gemeinsamen Passwort für die Fachbereiche;
+# es gibt keinen Pfad mit Inhalt ohne Anmeldung. Ausnahme: die automatischen Symbolabfragen
+# der Browser (/favicon.ico, /apple-touch-icon*) laufen ohne Anmeldung und bekommen 404, sonst
+# zeigt Safari das Anmeldefenster ein zweites Mal (gleiche Lösung wie bei rueckmeldung.*).
+# Der Hash steht in der .env (LERNMODELLE_PASSWORD_HASH, in einfachen Anführungszeichen wegen
+# der $-Zeichen). Fehlt er, gilt der Hash eines verworfenen Zufallswerts: die Seite bleibt
+# gesperrt, statt dass Caddy und damit die FiT-App nicht startet.
+# Dateien sind vorkomprimiert (.br/.gz neben jeder Datei): kein "encode", also keine CPU zur
+# Laufzeit. Kein Zugriffsprotokoll, Benutzername taucht in keinem Protokoll auf.
+{$LERNMODELLE_DOMAIN:lernmodelle.igs-del-fit.de} {
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    Strict-Transport-Security "max-age=31536000"
+    X-Frame-Options DENY
+    X-Robots-Tag "noindex, nofollow, noarchive"
+    Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # Skripte nur aus der eigenen Adresse. Stile dürfen Inline-Anteile haben ('unsafe-inline'),
+    # weil die Modelle style-Attribute setzen; Skripte nicht. Kein Zugriff nach außen.
+    Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    -Server
+  }
+
+  request_header -CF-Connecting-IP
+  request_header -Fly-Client-IP
+
+  @geschuetzt not path /favicon.ico /apple-touch-icon*
+  basic_auth @geschuetzt bcrypt "Lernmodelle" {
+    {$LERNMODELLE_USER:fachbereiche} {$LERNMODELLE_PASSWORD_HASH:$2a$14$h97gkWSCTDnzl5JRf6Tsv.4T5.E28VIcejcNHIw6NMwuvAkJPayaK}
+  }
+
+  # Nichts Verstecktes, keine Quellkarten.
+  @verboten path_regexp ^(?:.*/)?\.[^/]|\.map$
+  handle @verboten {
+    respond "Nicht gefunden" 404
+  }
+
+  handle @geschuetzt {
+    root * /srv/lernmodelle/current
+    # Dateien mit Inhalts-Hash im Namen und alles unter /shared/ (versioniert) ändern sich nie.
+    @unveraenderlich {
+      path_regexp ^/(?:shared/.+|.+\.[0-9A-Za-z]{8,10}\.[A-Za-z0-9]+)$
+    }
+    header @unveraenderlich Cache-Control "public, max-age=31536000, immutable"
+    header @unveraenderlich ?Vary Accept-Encoding
+    # Alles andere (HTML, ungehashte Dateien): immer nachfragen; ETag liefert Caddy mit,
+    # unveränderte Dateien kosten dann nur eine 304-Antwort.
+    @veraenderlich not path_regexp ^/(?:shared/.+|.+\.[0-9A-Za-z]{8,10}\.[A-Za-z0-9]+)$
+    header @veraenderlich Cache-Control "no-cache"
+    file_server {
+      precompressed br gzip
+    }
+  }
+  handle {
+    respond "Nicht gefunden" 404
+  }
+}
