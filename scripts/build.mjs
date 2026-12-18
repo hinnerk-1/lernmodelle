@@ -111,14 +111,15 @@ function seitenLinksUmschreiben(text, kontext) {
 
 async function baueModell(m) {
   const t0 = Date.now();
-  const quellDir = path.join(QUELLEN, m.quelle.repo);
+  const quellPfad = path.join(QUELLEN, m.quelle.repo);
   const einstieg = m.quelle.einstieg || "index.html";
   const aus = path.join(DIST, "modelle", m.slug);
   const ctx = m.slug;
-  if (!fs.existsSync(path.join(quellDir, einstieg))) {
-    fehler.push(`${ctx}: ${path.join(quellDir, einstieg)} fehlt`);
+  if (!fs.existsSync(path.join(quellPfad, einstieg))) {
+    fehler.push(`${ctx}: ${path.join(quellPfad, einstieg)} fehlt`);
     return;
   }
+  const quellDir = fs.realpathSync(quellPfad);
   try {
     const schmutzig = execFileSync("git", ["-C", quellDir, "status", "--porcelain"], { encoding: "utf8" }).trim();
     if (schmutzig) warnungen.push(`${ctx}: ${m.quelle.repo} hat uncommittete Änderungen – es wird der Arbeitsstand gebaut`);
