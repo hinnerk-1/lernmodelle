@@ -344,6 +344,20 @@ async function baueModell(m) {
     else fehler.push(`${ctx}: Link auf lokale Seite ${h}, die nicht im Manifest steht`);
   });
 
+  // Ordner, deren Dateien erst ein Skript lädt (z. B. Texturen): unverändert mitliefern
+  for (const ordner of m.ordner || []) {
+    const von = path.join(quellDir, ordner);
+    if (!fs.existsSync(von)) { fehler.push(`${ctx}: Ordner ${ordner} fehlt`); continue; }
+    for (const e of fs.readdirSync(von, { withFileTypes: true })) {
+      if (!e.isFile() || e.name.startsWith(".")) continue;
+      const ziel = path.join(aus, ordner, e.name);
+      fs.mkdirSync(path.dirname(ziel), { recursive: true });
+      fs.copyFileSync(path.join(von, e.name), ziel);
+      komprimiere(ziel);
+      erstaufruf.add(ziel);
+    }
+  }
+
   // Laufzeit-Hilfe als erstes Skript (Kontextverlust, DPR-Grenze, Ladefehler)
   $("head").prepend('<script src="/shared/laufzeit-1/laufzeit.js"></script>');
   sharedGenutzt.add("/shared/laufzeit-1/laufzeit.js");
@@ -405,6 +419,7 @@ async function baueModell(m) {
   for (const f of fs.readdirSync(aus)) {
     const abs = path.join(aus, f);
     if (/\.(?:br|gz)$/.test(f)) continue;
+    if (fs.statSync(abs).isDirectory()) continue;
     if (!erstaufruf.has(abs)) gesamt += bruttoGroesse(abs);
   }
   if (erst > BUDGET_HART) fehler.push(`${ctx}: Erstaufruf ${kb(erst)} über hartem Budget ${kb(BUDGET_HART)}`);

@@ -19,10 +19,11 @@
     },
     {
       "slug": "modellauge-3d",
-      "titel": "Modellauge 3D – Sek I und II",
+      "titel": "Das Auge – Anatomisches Präparat (Sek I)",
       "fach": "Biologie",
       "quelle": { "repo": "modellauge-3d" },
       "vorschau": "bilder/modellauge-3d.png",
+      "ordner": ["assets"],
       "prototyp": true
     },
     {
