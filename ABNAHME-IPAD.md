@@ -13,4 +13,4 @@ Playwright mit WebKit ist nur eine Näherung. Bitte je neuem oder geändertem Mo
 - [ ] App-Wechsel (Home-Taste) und Rückkehr nach 30 s: Modell läuft weiter oder zeigt „Grafik wird neu aufgebaut“
 - [ ] Zweiter Aufruf desselben Modells ist spürbar schneller (Cache)
 - [ ] Prototyp-Modelle zeigen die Marke „Prototyp“ / den Testphase-Hinweis
-- [ ] Anmeldung: Passwort wird nur einmal pro Sitzung abgefragt
+- [ ] Übersicht und Modelle öffnen sich auch in einem privaten Tab ohne Anmeldung

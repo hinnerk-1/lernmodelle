@@ -1,8 +1,7 @@
 # Lernmodelle – Modell-Sammlung
 
 Interaktive Lernmodelle (Biologie, Chemie, Physik), ausgeliefert als **rein statische Dateien** auf
-`https://lernmodelle.igs-del-fit.de` hinter einem gemeinsamen Passwortschutz (Basic Auth, Konfiguration
-im Webserver, kein Backend). Dieses Repo enthält keine Modell-Quellen, sondern Manifest, Build und
+`https://lernmodelle.igs-del-fit.de` ohne Anmeldung (kein Backend). Dieses Repo enthält keine Modell-Quellen, sondern Manifest, Build und
 Auslieferung; die Modelle liegen in ihren eigenen Repos unter `~/Projekte/<repo>`.
 
 ## Aufbau
@@ -62,4 +61,3 @@ Neues Modell aufnehmen: siehe `scripts/add-model.md`.
 
 - `AUFTRAG.md` und `uebersicht/index.alt-github-pages.html` beschreiben den alten GitHub-Pages-Stand und
   bleiben nur zur Nachvollziehbarkeit liegen.
-- Weder Passwort noch Zugangsdaten stehen im Repo. Das Passwort wird zur Laufzeit abgefragt.

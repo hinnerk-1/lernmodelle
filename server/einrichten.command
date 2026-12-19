@@ -17,4 +17,4 @@ echo "→ Ordner $ZIEL auf $SERVER anlegen (Besitzer $DEPLOY_KONTO) …"
 ssh "$SERVER" "id '$DEPLOY_KONTO' >/dev/null && mkdir -p '$ZIEL/releases' && chown -R '$DEPLOY_KONTO:$DEPLOY_KONTO' '$ZIEL' && chmod 755 '$ZIEL' '$ZIEL/releases' && ls -ld '$ZIEL' '$ZIEL/releases'" \
   || fehler "Einrichten fehlgeschlagen. Auf dem Server wurde höchstens der leere Ordner angelegt."
 echo
-echo "✓ Fertig. Nächste Schritte: Passwort setzen (server/passwort.command), dann FiT-Update."
+echo "✓ Fertig. Nächste Schritte: FiT-Update mit der Caddy-Konfiguration ausführen."

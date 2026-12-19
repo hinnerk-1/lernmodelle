@@ -1,22 +1,17 @@
 // Smoke-Test gegen die echte Adresse (nach jedem Deployment).
-//   LERNMODELLE_USER=… LERNMODELLE_PASS=… node scripts/smoke.mjs https://lernmodelle.igs-del-fit.de
-// Das Passwort kommt nur aus der Umgebung und wird nie ausgegeben.
-// Prüft: ohne Anmeldung überall 401 · mit Anmeldung Übersicht und jedes Modell 200 ·
+//   node scripts/smoke.mjs https://lernmodelle.igs-del-fit.de
+// Prüft: ohne Anmeldung Übersicht und jedes Modell 200 ·
 // Brotli · Cache-Header · Sicherheits-Header · kein Listing, keine Quellkarten/Dotfiles ·
 // HTTP→HTTPS · keine fremden Hosts · Größenbudget.
 import { ladeManifest } from "./lib/gemeinsam.mjs";
 
 const basis = (process.argv[2] || process.env.SMOKE_BASIS || "https://lernmodelle.igs-del-fit.de").replace(/\/$/, "");
-const user = process.env.LERNMODELLE_USER || "fachbereiche";
-const pass = process.env.LERNMODELLE_PASS;
-if (!pass) { console.error("✗ LERNMODELLE_PASS fehlt (Umgebung)."); process.exit(2); }
-const auth = "Basic " + Buffer.from(`${user}:${pass}`).toString("base64");
 const manifest = ladeManifest();
 const BUDGET = 5 * 1024 * 1024;
 let fehler = 0;
 const ok = (b, text) => { console.log(`${b ? "✓" : "✗"} ${text}`); if (!b) fehler++; };
-const hole = (pfad, { login = true, br = true, redirect = "manual", url } = {}) =>
-  fetch(url || basis + pfad, { redirect, headers: { ...(login ? { authorization: auth } : {}), "accept-encoding": br ? "br, gzip" : "identity" } });
+const hole = (pfad, { br = true, redirect = "manual", url } = {}) =>
+  fetch(url || basis + pfad, { redirect, headers: { "accept-encoding": br ? "br, gzip" : "identity" } });
 
 // 1) HTTP → HTTPS
 if (basis.startsWith("https://")) {
@@ -27,22 +22,14 @@ if (basis.startsWith("https://")) {
   } catch (e) { ok(false, `HTTP-Port nicht erreichbar: ${e.cause?.code || e.message}`); }
 }
 
-// 2) ohne Anmeldung: überall 401
-const unten = ["/", "/index.html", "/modelle/", "/shared/", "/shared/three-r169/three.module.min.js", "/.git/config", "/.deploy.env", ...manifest.modelle.map((m) => `/modelle/${m.slug}/`), ...manifest.modelle.map((m) => `/modelle/${m.slug}/index.html`)];
-for (const p of unten) {
-  const r = await hole(p, { login: false });
-  ok(r.status === 401, `ohne Login 401: ${p} (${r.status})`);
-  await r.arrayBuffer();
-}
-
-// 2b) Browser-Symbolabfragen laufen ohne Anmeldung, liefern aber nichts (404)
+// 2) Automatische Browser-Symbolabfragen liefern 404.
 for (const p of ["/favicon.ico", "/apple-touch-icon.png"]) {
-  const r = await hole(p, { login: false });
+  const r = await hole(p);
   const t = await r.text();
   ok(r.status === 404 && t.length < 64, `Symbolabfrage ohne Login liefert nichts: ${p} (${r.status})`);
 }
 
-// 3) mit Anmeldung: Übersicht und Modelle
+// 3) Übersicht und Modelle ohne Anmeldung
 const gesehen = new Set();
 async function seite(pfad, name) {
   const r = await hole(pfad);
@@ -74,7 +61,7 @@ async function seite(pfad, name) {
 await seite("/", "Übersicht");
 for (const m of manifest.modelle) await seite(`/modelle/${m.slug}/`, m.slug);
 
-// 4) Härtung mit Anmeldung
+// 4) Versteckte Dateien und Verzeichnislisten bleiben gesperrt
 for (const p of ["/modelle/", "/shared/", "/modelle/zelle/.env", "/.git/config", "/shared/three-r169/three.module.min.js.map"]) {
   const r = await hole(p);
   const t = await r.text();
@@ -86,7 +73,7 @@ for (const p of ["/modelle/", "/shared/", "/modelle/zelle/.env", "/.git/config",
   const etag = r.headers.get("etag");
   await r.arrayBuffer();
   if (etag) {
-    const r2 = await fetch(basis + "/", { headers: { authorization: auth, "if-none-match": etag, "accept-encoding": "br" } });
+    const r2 = await fetch(basis + "/", { headers: { "if-none-match": etag, "accept-encoding": "br" } });
     ok(r2.status === 304, `Zweitaufruf Übersicht: 304 (${r2.status})`);
   }
 }

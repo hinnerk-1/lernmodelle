@@ -11,7 +11,7 @@
 #   → im Browser prüfen (WebKit) → Release hochladen nach <DEPLOY_PFAD>/releases/<Zeitstempel>
 #   (unveränderte Dateien werden per Hardlink vom aktuellen Release übernommen)
 #   → Symlink <DEPLOY_PFAD>/current atomar umschalten → die letzten 2 Releases behalten
-#   → Smoke-Test gegen die echte Adresse (fragt das Passwort ab; es wird nirgends gespeichert).
+#   → Smoke-Test gegen die öffentliche Adresse.
 # Konfiguration steht in .deploy.env (nicht im Repo), Vorlage: .deploy.env.example
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -79,7 +79,5 @@ echo "  ✓ $ZEIT ist live"
 
 if [ "$SMOKE" = 1 ]; then
   echo "→ 5/5  Smoke-Test gegen $ADRESSE"
-  read -r -s -p "  Passwort für ${LERNMODELLE_USER:-fachbereiche}: " LERNMODELLE_PASS; echo
-  export LERNMODELLE_USER="${LERNMODELLE_USER:-fachbereiche}" LERNMODELLE_PASS
   node scripts/smoke.mjs "$ADRESSE" || fehler "Smoke-Test hat Befunde. Rollback: ssh $DEPLOY_HOST \"ln -sfn '$AKTUELL' '$DEPLOY_PFAD/current.neu' && mv -T '$DEPLOY_PFAD/current.neu' '$DEPLOY_PFAD/current'\""
 fi
