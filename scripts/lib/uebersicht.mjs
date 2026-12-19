@@ -82,6 +82,8 @@ ${kacheln.join("\n")}
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Modell-Sammlung · Lernmodelle</title>
