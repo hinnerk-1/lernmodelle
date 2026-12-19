@@ -32,6 +32,7 @@
       "fach": "Biologie",
       "quelle": { "repo": "dna-epigenetik-3d" },
       "vorschau": "bilder/dna-epigenetik-3d.png",
+      "ordner": ["assets"],
       "prototyp": true
     },
     {
