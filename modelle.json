@@ -52,6 +52,16 @@
       "prototyp": true
     },
     {
+      "slug": "kniegelenk-3d-prototyp",
+      "titel": "Das Kniegelenk (3D-Prototyp)",
+      "fach": "Biologie",
+      "quelle": { "repo": "kniegelenk-3d", "einstieg": "prototyp-3d.html" },
+      "vorschau": "bilder/kniegelenk-3d-prototyp.png",
+      "ordner": ["assets-3d"],
+      "bareImports": { "three": "three-0.160.0" },
+      "prototyp": true
+    },
+    {
       "slug": "atp-synthese-3d",
       "titel": "ATP-Synthese – Mitochondrium und molekulare Drehmaschine",
       "fach": "Biologie",
