@@ -31,6 +31,7 @@ shared/fonts/*.woff2
 
 ## Was der Build mit jedem Modell macht
 
+- Jede Modellseite erhält oben den Link „Zurück zur Modell-Sammlung“, der in die Übersicht führt.
 - Alle Dateien (außer HTML) bekommen einen Inhalts-Hash im Namen, dazu `.br` und `.gz` (Brotli 11, Gzip 9).
 - Module werden mit esbuild für **Safari 15 / ES2020** gebündelt; three.js wird nicht eingebettet, sondern
   über den absoluten Pfad `/shared/<lib>/…` geladen (einmal pro Gerät im Cache). Erkannt wird sie am Inhalt (SHA-256),

@@ -35,6 +35,10 @@ async function seite(pfad, name) {
   const r = await hole(pfad);
   const html = await r.text();
   ok(r.status === 200, `${name}: 200`);
+  if (pfad.startsWith("/modelle/")) {
+    const rueckwege = html.match(/<nav class="sammlung-rueckweg"[^>]*><a href="\.\.\/\.\.\/"/g) || [];
+    ok(rueckwege.length === 1, `${name}: Rücklink zur Modell-Sammlung`);
+  }
   ok(r.headers.get("content-encoding") === "br", `${name}: Brotli`);
   ok(/no-cache/.test(r.headers.get("cache-control") || "") && !!r.headers.get("etag"), `${name}: HTML no-cache + ETag`);
   ok(/default-src 'self'/.test(r.headers.get("content-security-policy") || ""), `${name}: CSP default-src 'self'`);

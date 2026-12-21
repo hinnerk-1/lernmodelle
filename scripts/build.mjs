@@ -15,6 +15,7 @@ import * as esbuild from "esbuild";
 import * as cheerio from "cheerio";
 import { ROOT, DIST, ladeManifest, quellenOrdner } from "./lib/gemeinsam.mjs";
 import { baueUebersicht } from "./lib/uebersicht.mjs";
+import { mitRueckweg, rueckwegCss, rueckwegPfad } from "./lib/rueckweg.mjs";
 
 const ZIEL = "safari15";
 const BUDGET_SOLL = 5 * 1024 * 1024;
@@ -374,7 +375,8 @@ async function baueModell(m) {
   }
 
   // Dinge, die in der fertigen Seite nicht mehr vorkommen dürfen
-  const endHtml = $.html();
+  const endHtml = mitRueckweg($.html(), m.slug);
+  sharedGenutzt.add(rueckwegPfad);
   const verbote = [/https?:\/\/(?:[a-z0-9-]+\.)?(?:googleapis|gstatic|jsdelivr|unpkg|cdnjs|cloudflare|googletagmanager|google-analytics|github\.io)/i, /<script[^>]*>[^<]+<\/script>/];
   for (const v of verbote) if (v.test(endHtml)) fehler.push(`${ctx}: verbotenes Muster in HTML: ${v}`);
   fs.writeFileSync(path.join(aus, "index.html"), endHtml);
@@ -444,6 +446,9 @@ if (!nurSlugs.length) {
 }
 fs.rmSync(path.join(DIST, "shared/fonts"), { recursive: true, force: true });
 sharedAnlegen();
+const rueckwegDatei = path.join(DIST, rueckwegPfad);
+fs.writeFileSync(rueckwegDatei, rueckwegCss);
+komprimiere(rueckwegDatei);
 // Schriften früherer Teilbauten bleiben gültig: bei Teilbau alle Schrift-CSS im dist erneut erfassen
 for (const e of fs.existsSync(path.join(DIST, "modelle")) ? fs.readdirSync(path.join(DIST, "modelle")) : []) {
   const d = path.join(DIST, "modelle", e);
