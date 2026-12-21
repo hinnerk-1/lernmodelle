@@ -52,6 +52,14 @@
       "prototyp": true
     },
     {
+      "slug": "atp-synthese-3d",
+      "titel": "ATP-Synthese – Mitochondrium und molekulare Drehmaschine",
+      "fach": "Biologie",
+      "quelle": { "repo": "atp-synthese-3d" },
+      "vorschau": "bilder/atp-synthese-3d.png",
+      "prototyp": true
+    },
+    {
       "slug": "periodensystem",
       "titel": "Das Periodensystem in 3D",
       "fach": "Chemie",
