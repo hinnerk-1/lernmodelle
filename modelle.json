@@ -36,6 +36,14 @@
       "prototyp": true
     },
     {
+      "slug": "atmung-3d",
+      "titel": "Lunge und Atmung",
+      "fach": "Biologie",
+      "quelle": { "repo": "atmung-3d" },
+      "vorschau": "bilder/atmung-3d.png",
+      "prototyp": true
+    },
+    {
       "slug": "periodensystem",
       "titel": "Das Periodensystem in 3D",
       "fach": "Chemie",
