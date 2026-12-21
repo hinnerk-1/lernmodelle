@@ -44,6 +44,14 @@
       "prototyp": true
     },
     {
+      "slug": "kniegelenk-3d",
+      "titel": "Das Kniegelenk",
+      "fach": "Biologie",
+      "quelle": { "repo": "kniegelenk-3d" },
+      "vorschau": "bilder/kniegelenk-3d.png",
+      "prototyp": true
+    },
+    {
       "slug": "periodensystem",
       "titel": "Das Periodensystem in 3D",
       "fach": "Chemie",
