@@ -2,6 +2,10 @@
 //
 //   node scripts/build.mjs              alle Modelle + Übersicht
 //   node scripts/build.mjs zelle        nur dieses Modell (+ Übersicht)
+//   node scripts/build.mjs --lokal …    auch mit lokalem Arbeitsstand bauen (nur zum Ansehen)
+//
+// Ohne --lokal bricht der Build ab, wenn ein Quell-Repo uncommittete Änderungen hat
+// oder sein HEAD nicht dem main auf GitHub entspricht. dist/ bleibt dann unverändert.
 //
 // Ergebnis: dist/index.html, dist/modelle/<slug>/…, dist/shared/…
 // Jede Datei außer HTML trägt einen Inhalts-Hash im Namen (unveränderlich
@@ -16,6 +20,7 @@ import * as cheerio from "cheerio";
 import { ROOT, DIST, ladeManifest, quellenOrdner } from "./lib/gemeinsam.mjs";
 import { baueUebersicht } from "./lib/uebersicht.mjs";
 import { mitRueckweg, rueckwegCss, rueckwegPfad } from "./lib/rueckweg.mjs";
+import { pruefeQuellstand } from "./lib/quellstand.mjs";
 
 const ZIEL = "safari15";
 const BUDGET_SOLL = 5 * 1024 * 1024;
@@ -438,6 +443,18 @@ const nurSlugs = process.argv.slice(2).filter((a) => !a.startsWith("-"));
 const auswahl = nurSlugs.length ? manifest.modelle.filter((m) => nurSlugs.includes(m.slug)) : manifest.modelle;
 const unbekannt = nurSlugs.filter((s) => !manifest.modelle.some((m) => m.slug === s));
 if (unbekannt.length) { console.error(`✗ Unbekanntes Modell: ${unbekannt.join(", ")}`); process.exit(1); }
+
+if (process.argv.includes("--lokal")) {
+  warnungen.push("--lokal: Stand der Quell-Repos nicht gegen GitHub geprüft – dieses dist/ nicht ausliefern");
+} else {
+  const befunde = await pruefeQuellstand(QUELLEN, auswahl.map((m) => m.quelle.repo));
+  if (befunde.length) {
+    console.error("✗ Quellen entsprechen nicht origin/main, nichts gebaut:");
+    for (const b of befunde) console.error("  ✗", b);
+    console.error("  Repo aktualisieren (git pull --ff-only) oder zum Ansehen mit --lokal bauen.");
+    process.exit(1);
+  }
+}
 
 fs.mkdirSync(DIST, { recursive: true });
 if (!nurSlugs.length) {

@@ -48,7 +48,8 @@ shared/fonts/*.woff2
 
 ```bash
 npm ci                          # einmalig im Worktree
-node scripts/build.mjs [slug…]  # bauen nach dist/
+node scripts/build.mjs [slug…]  # bauen nach dist/ (nur wenn alle Quell-Repos sauber und auf origin/main sind)
+node scripts/build.mjs --lokal [slug…]  # Arbeitsstand bauen, nur zum Ansehen
 node scripts/pruefen.mjs        # alle Seiten in WebKit prüfen (3 Größen, CSP, fremde Hosts, Konsole)
 node scripts/serve-local.mjs    # dist/ lokal wie auf dem Server ansehen: http://127.0.0.1:8791/
 scripts/deploy.sh --dry-run     # alles lokal prüfen, nichts übertragen
