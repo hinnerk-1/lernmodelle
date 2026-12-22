@@ -388,6 +388,20 @@ async function baueModell(m) {
   komprimiere(path.join(aus, "index.html"));
   erstaufruf.add(path.join(aus, "index.html"));
 
+  // Frühere Adressen des Modells leiten weiter (ohne Skript, damit es zur CSP passt)
+  for (const alt of m.frueher || []) {
+    if (manifest.modelle.some((x) => x.slug === alt)) { fehler.push(`${ctx}: frühere Adresse ${alt} ist noch ein eigener Eintrag`); continue; }
+    const altDir = path.join(DIST, "modelle", alt);
+    fs.rmSync(altDir, { recursive: true, force: true });
+    fs.mkdirSync(altDir, { recursive: true });
+    fs.writeFileSync(path.join(altDir, "index.html"), `<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url=../${m.slug}/"><title>${m.titel}</title></head>
+<body><p><a href="../${m.slug}/">${m.titel}</a></p></body></html>
+`);
+    komprimiere(path.join(altDir, "index.html"));
+  }
+
   // Prüfung aller ausgegebenen Skripte/Stile auf externe Hosts
   const haelt = (f) => (/\.(?:js|css|html)$/.test(f) ? fs.readFileSync(f, "utf8") : "");
   for (const f of fs.readdirSync(aus).filter((x) => /\.(?:js|css)$/.test(x))) {
