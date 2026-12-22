@@ -44,6 +44,14 @@
       "prototyp": true
     },
     {
+      "slug": "herz-blutkreislauf-3d",
+      "titel": "Herz und Blutkreislauf",
+      "fach": "Biologie",
+      "quelle": { "repo": "herz-blutkreislauf-3d" },
+      "vorschau": "bilder/herz-blutkreislauf-3d.png",
+      "prototyp": true
+    },
+    {
       "slug": "kniegelenk-3d",
       "titel": "Das Kniegelenk",
       "fach": "Biologie",
