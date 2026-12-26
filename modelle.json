@@ -72,6 +72,15 @@
       "prototyp": true
     },
     {
+      "slug": "verdauung-enzyme-3d",
+      "titel": "Verdauung und Enzyme",
+      "fach": "Biologie",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/verdauung-enzyme-3d/index.html" },
+      "vorschau": "bilder/verdauung-enzyme-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
       "slug": "atp-synthese-3d",
       "titel": "ATP-Synthese – Mitochondrium und molekulare Drehmaschine",
       "fach": "Biologie",
