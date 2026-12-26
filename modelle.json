@@ -63,6 +63,15 @@
       "prototyp": true
     },
     {
+      "slug": "arm-muskeln-3d",
+      "titel": "Arm und Muskeln",
+      "fach": "Biologie",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/arm-muskeln-3d/index.html" },
+      "vorschau": "bilder/arm-muskeln-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
       "slug": "atp-synthese-3d",
       "titel": "ATP-Synthese – Mitochondrium und molekulare Drehmaschine",
       "fach": "Biologie",

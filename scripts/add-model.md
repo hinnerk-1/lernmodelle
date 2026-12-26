@@ -30,7 +30,7 @@
    ```
 
    `"frueher": ["alter-slug"]` leitet eine frühere Adresse auf dieses Modell um.
-   `"ordner": ["assets"]` angeben, wenn Skripte Dateien erst zur Laufzeit laden (z. B. Texturen).
+   `"ordner": ["assets"]` angeben, wenn Skripte Dateien erst zur Laufzeit laden (z. B. Texturen). Der Pfad zählt ab der Einstiegsseite. Modelle aus dem gemeinsamen Projekt `lernmodell-vorlage-3d` haben als `einstieg` `modelle/<name>/index.html`.
    `einstieg` nur angeben, wenn die Seite nicht `index.html` heißt. `prototyp: true` setzt auf der
    Übersicht die Marke „Prototyp“; mit `"bannerEinfuegen": "Text"` fügt der Build zusätzlich den
    Testphase-Hinweis ins Modell ein (nur für Stromkreis-Labor vorgesehen). `bareImports` nur bei

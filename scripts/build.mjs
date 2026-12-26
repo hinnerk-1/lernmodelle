@@ -352,7 +352,7 @@ async function baueModell(m) {
 
   // Ordner, deren Dateien erst ein Skript lädt (z. B. Texturen): unverändert mitliefern
   for (const ordner of m.ordner || []) {
-    const von = path.join(quellDir, ordner);
+    const von = path.join(htmlDir, ordner); // neben der Einstiegsseite, auch wenn sie in einem Unterordner liegt
     if (!fs.existsSync(von)) { fehler.push(`${ctx}: Ordner ${ordner} fehlt`); continue; }
     for (const e of fs.readdirSync(von, { withFileTypes: true })) {
       if (!e.isFile() || e.name.startsWith(".")) continue;
