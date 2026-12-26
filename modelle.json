@@ -81,6 +81,15 @@
       "prototyp": true
     },
     {
+      "slug": "bluete-frucht-3d",
+      "titel": "Blüte und Frucht",
+      "fach": "Biologie",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/bluete-frucht-3d/index.html" },
+      "vorschau": "bilder/bluete-frucht-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
       "slug": "atp-synthese-3d",
       "titel": "ATP-Synthese – Mitochondrium und molekulare Drehmaschine",
       "fach": "Biologie",
@@ -108,6 +117,33 @@
       "fach": "Chemie",
       "quelle": { "repo": "teilchenmodell-3d" },
       "vorschau": "bilder/teilchenmodell-3d.png",
+      "prototyp": true
+    },
+    {
+      "slug": "stofftrennung-3d",
+      "titel": "Stoffe trennen",
+      "fach": "Chemie",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/stofftrennung-3d/index.html" },
+      "vorschau": "bilder/stofftrennung-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "verbrennung-massenerhalt-3d",
+      "titel": "Verbrennung und Massenerhalt",
+      "fach": "Chemie",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/verbrennung-massenerhalt-3d/index.html" },
+      "vorschau": "bilder/verbrennung-massenerhalt-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "hochofen-3d",
+      "titel": "Hochofen",
+      "fach": "Chemie",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/hochofen-3d/index.html" },
+      "vorschau": "bilder/hochofen-3d.png",
+      "ordner": ["assets"],
       "prototyp": true
     },
     {
@@ -165,12 +201,66 @@
       "prototyp": true
     },
     {
+      "slug": "magnet-kompass-3d",
+      "titel": "Magnet und Kompass",
+      "fach": "Physik",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/magnet-kompass-3d/index.html" },
+      "vorschau": "bilder/magnet-kompass-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "hebel-3d",
+      "titel": "Hebel",
+      "fach": "Physik",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/hebel-3d/index.html" },
+      "vorschau": "bilder/hebel-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "kraefte-masse-3d",
+      "titel": "Kräfte und Masse",
+      "fach": "Physik",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/kraefte-masse-3d/index.html" },
+      "vorschau": "bilder/kraefte-masse-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "waermetransport-3d",
+      "titel": "Wärmetransport",
+      "fach": "Physik",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/waermetransport-3d/index.html" },
+      "vorschau": "bilder/waermetransport-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "licht-farben-3d",
+      "titel": "Licht und Farben",
+      "fach": "Physik",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/licht-farben-3d/index.html" },
+      "vorschau": "bilder/licht-farben-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
       "slug": "tellurium",
       "titel": "3D-Tellurium – Sonne, Erde und Mond",
       "fach": "Physik",
       "quelle": { "repo": "Tellurium", "einstieg": "index.html" },
       "ordner": ["assets/textures"],
       "vorschau": "bilder/tellurium.png"
+    },
+    {
+      "slug": "finsternisse-mondphasen-3d",
+      "titel": "Mond und Finsternis",
+      "fach": "Physik",
+      "quelle": { "repo": "lernmodell-vorlage-3d", "einstieg": "modelle/finsternisse-mondphasen-3d/index.html" },
+      "vorschau": "bilder/finsternisse-mondphasen-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
     },
     {
       "slug": "sonnenbahn-igs",
