@@ -102,6 +102,15 @@
       "bannerEinfuegen": "Testphase – Überprüfung offen"
     },
     {
+      "slug": "elektromotor-generator-3d",
+      "titel": "Elektromotor und Generator",
+      "fach": "Physik",
+      "quelle": { "repo": "elektromotor-generator-3d" },
+      "vorschau": "bilder/elektromotor-generator-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
       "slug": "tellurium",
       "titel": "3D-Tellurium – Sonne, Erde und Mond",
       "fach": "Physik",
