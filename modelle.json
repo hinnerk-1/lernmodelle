@@ -102,6 +102,24 @@
       "prototyp": true
     },
     {
+      "slug": "wasser-wasserstoffbruecken-3d",
+      "titel": "Wasser – Molekülbau und Wasserstoffbrücken",
+      "fach": "Chemie",
+      "quelle": { "repo": "wasser-wasserstoffbruecken-3d" },
+      "vorschau": "bilder/wasser-wasserstoffbruecken-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "batterie-elektrolyse-3d",
+      "titel": "Batterie und Elektrolyse",
+      "fach": "Chemie",
+      "quelle": { "repo": "batterie-elektrolyse-3d" },
+      "vorschau": "bilder/batterie-elektrolyse-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
       "slug": "stromkreis-3d",
       "titel": "Stromkreis 3D – Reihe, Parallel und Elektronenfluss",
       "fach": "Physik",
@@ -116,6 +134,15 @@
       "fach": "Physik",
       "quelle": { "repo": "elektromotor-generator-3d" },
       "vorschau": "bilder/elektromotor-generator-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
+      "slug": "kernspaltung-kettenreaktion-3d",
+      "titel": "Kernspaltung und Kettenreaktion",
+      "fach": "Physik",
+      "quelle": { "repo": "kernspaltung-kettenreaktion-3d" },
+      "vorschau": "bilder/kernspaltung-kettenreaktion-3d.png",
       "ordner": ["assets"],
       "prototyp": true
     },
