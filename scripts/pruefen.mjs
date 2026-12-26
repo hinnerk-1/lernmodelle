@@ -7,7 +7,7 @@ import { webkit, chromium } from "playwright";
 import { DIST, ladeManifest } from "./lib/gemeinsam.mjs";
 import { starte } from "./serve-local.mjs";
 
-const port = 8792;
+const port = Number(process.env.PORT) || 8792; // eigener Port erlaubt parallele Teilprüfungen
 const server = await starte({ wurzel: DIST, port });
 const basis = `http://127.0.0.1:${port}`;
 const manifest = ladeManifest();
