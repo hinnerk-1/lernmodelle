@@ -17,7 +17,7 @@ const seiten = [{ slug: "(Übersicht)", pfad: "/" }, ...manifest.modelle.map((m)
 const welche = process.env.BROWSER || "webkit";
 const typen = welche === "beide" ? [["webkit", webkit], ["chromium", chromium]] : [[welche, welche === "chromium" ? chromium : webkit]];
 // Bekannte, harmlose Meldungen: Tellurium fragt optionale Texturen an, die es (noch) nicht gibt
-const ERWARTET_404 = /\/assets\/textures\//;
+const ERWARTET_404 = /\/assets\/textures\/(?:sun|earth_night|earth_clouds)\.webp/;
 const GROESSEN = [{ w: 1180, h: 820, n: "quer" }, { w: 820, h: 1180, n: "hoch" }, { w: 390, h: 844, n: "handy" }];
 let probleme = 0;
 

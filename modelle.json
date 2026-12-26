@@ -151,6 +151,7 @@
       "titel": "3D-Tellurium – Sonne, Erde und Mond",
       "fach": "Physik",
       "quelle": { "repo": "Tellurium", "einstieg": "index.html" },
+      "ordner": ["assets/textures"],
       "vorschau": "bilder/tellurium.png"
     },
     {
