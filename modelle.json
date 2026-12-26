@@ -93,6 +93,15 @@
       "prototyp": true
     },
     {
+      "slug": "kochsalz-ionengitter-3d",
+      "titel": "Kochsalz – Ionengitter, Lösen und Leitfähigkeit",
+      "fach": "Chemie",
+      "quelle": { "repo": "kochsalz-ionengitter-3d" },
+      "vorschau": "bilder/kochsalz-ionengitter-3d.png",
+      "ordner": ["assets"],
+      "prototyp": true
+    },
+    {
       "slug": "stromkreis-3d",
       "titel": "Stromkreis 3D – Reihe, Parallel und Elektronenfluss",
       "fach": "Physik",
